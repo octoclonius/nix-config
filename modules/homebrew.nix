@@ -10,10 +10,13 @@ _: {
         enable = true;
         brews = [
           "gradle"
+          # podman's default machine provider; cleanup = "zap" removes it unless listed.
+          "krunkit"
+          # Dioxus' prebuilt dx links it by absolute path.
+          "openssl@3"
           "podman"
         ];
         casks = [
-          "alt-tab"
           "android-studio"
           "anytype"
           "blender"

@@ -12,7 +12,7 @@ let
     lazygit
     mcp
     nvf
-    opencode
+    # opencode
     sops
     ssh
     state
@@ -106,7 +106,7 @@ in
 
                   imports = homeAspects ++ [
                     inputs.mac-app-util.homeManagerModules.default
-                    inputs.nvf.homeManagerModules.default
+                    inputs.nvf.homeModules.default
                     inputs.sops-nix.homeManagerModules.sops
                   ];
 
@@ -116,7 +116,6 @@ in
                         _7zz
                         ffmpeg
                         mkcert
-                        rectangle
                         signal-desktop
                         yt-dlp
                       ];
@@ -152,6 +151,8 @@ in
     ++ (with config.flake.modules.darwin; [
       base
       homebrew
+      safari
+      window-management
     ])
     ++ (with config.flake.modules.generic; [
       nix
