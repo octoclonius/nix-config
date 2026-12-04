@@ -8,10 +8,8 @@ _: {
       services = {
         adguardhome = {
           enable = true;
-          host = "127.0.0.1";
           mutableSettings = false;
           openFirewall = false;
-          port = cfg.adguardPort;
           settings = {
             dns = {
               bind_hosts = [
@@ -62,6 +60,10 @@ _: {
                 url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_11.txt";
               }
             ];
+
+            http = {
+              address = "127.0.0.1:${toString cfg.adguardPort}";
+            };
 
             querylog = {
               enabled = false;

@@ -136,7 +136,7 @@ in
                 }:
                 {
                   imports = homeAspects ++ [
-                    inputs.nvf.homeManagerModules.default
+                    inputs.nvf.homeModules.default
                     inputs.sops-nix.homeManagerModules.sops
                   ];
 
